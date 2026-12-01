@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>International Relations and International Political Economy · Farzad Vaziri</title>
+<meta name="description" content="International Relations and International Political Economy: 7 interactive dashboards on organised violence, peacekeeping, UN voting, the arms trade, trade chokepoints, sanctions and crisis bargaining, built on open data.">
+<meta name="color-scheme" content="light dark">
+<style>@font-face{font-family:'Libre Caslon Text';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/libre-caslon-text-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Libre Caslon Text';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/libre-caslon-text-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Libre Caslon Text';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/libre-caslon-text-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Crimson Pro';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/crimson-pro-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Crimson Pro';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/crimson-pro-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Crimson Pro';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/crimson-pro-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Crimson Pro';font-style:italic;font-weight:600;font-display:swap;src:url(assets/fonts/crimson-pro-latin-600-italic.woff2) format('woff2')}
+:root{--paper:#f5efe3;--paper2:#ede4d3;--ink:#1f1b16;--muted:#6a6155;--rule:#cdbfa6;--ox:#8c2a1c;--slate:#2e4a63;--card:#fbf7ef;--btnt:#fbf7ef;--grat:#2e4a63}
+@media (prefers-color-scheme:dark){:root{--paper:#16130f;--paper2:#1e1a15;--ink:#ece3d4;--muted:#b0a493;--rule:#3d352b;--ox:#e08a72;--slate:#8fb0cc;--card:#1c1813;--btnt:#16130f;--grat:#8fb0cc}img{filter:brightness(.9)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.18rem/1.55 'Crimson Pro',Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:6px 10px;z-index:9}
+h1,h2,h3{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;margin:0;letter-spacing:-.005em}
+.over,.kick,.tn,.meta,.util{font-variant:small-caps;letter-spacing:.08em}
+/* masthead */
+.mast{position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
+.grat{position:absolute;inset:0;width:100%;height:100%;opacity:.13;pointer-events:none}
+.grat line{stroke:var(--grat);stroke-width:.8}.grat .eq{stroke-width:1.6}
+.util{position:relative;display:flex;justify-content:space-between;gap:12px;font-size:1rem;color:var(--muted);padding:14px 0 0;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.title{position:relative;text-align:center;padding:42px 0 30px}
+.title .over{color:var(--ox);font-size:1.05rem;margin:0 0 14px}
+h1{font-size:clamp(2.3rem,5.6vw,4.4rem);line-height:1.06}
+h1 i{font-style:italic;color:var(--ox)}
+.title .dek{font-style:italic;font-size:1.35rem;color:var(--muted);max-width:36em;margin:18px auto 0}
+.rules{position:relative;border-top:3px double var(--ink);height:0;margin-bottom:0}
+nav.top{position:relative;display:flex;justify-content:center;gap:28px;flex-wrap:wrap;padding:10px 0 12px;font-variant:small-caps;letter-spacing:.1em;font-size:1.02rem}
+nav.top a{text-decoration:none}nav.top a:hover{color:var(--ox)}
+/* contents + intro */
+.issue{padding:48px 0;border-bottom:1px solid var(--rule)}
+.issue .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px}
+.intro p{margin:0 0 14px}
+.intro p:first-of-type::first-letter{float:left;font:400 4.1rem/.82 'Libre Caslon Text',serif;padding:6px 10px 0 0;color:var(--ox)}
+.intro .sig{font-style:italic;color:var(--muted)}
+.contents h2{font-size:1.5rem;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:6px}
+.contents ol{list-style:none;margin:0;padding:0}
+.contents a{display:flex;align-items:baseline;gap:10px;text-decoration:none;padding:5px 0}
+.contents a:hover .tt{color:var(--ox)}
+.contents .tn{width:46px;flex:none;color:var(--ox);font-size:1rem}
+.contents .tt{font-family:'Libre Caslon Text',serif;font-size:1.02rem}.contents .tt.sub{font-family:'Crimson Pro',serif;font-size:1.15rem}
+.contents .sec{margin-top:10px;border-top:1px solid var(--rule);padding-top:4px}.contents .sec .tt{font-variant:small-caps;letter-spacing:.06em}
+.dots{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-4px);min-width:20px}
+.tp{font-size:1rem;color:var(--muted);white-space:nowrap}
+/* lead */
+.lead{padding:56px 0;border-bottom:1px solid var(--rule);background:var(--paper2)}
+.lead-h{text-align:center;max-width:46em;margin:0 auto 30px}
+.lead-h .over{color:var(--ox);margin:0 0 8px;font-size:1.05rem}
+.lead-h h2{font-size:clamp(2.1rem,4.4vw,3.2rem);line-height:1.1}
+.lead-h h2 a,.art h3 a{text-decoration:none}.lead-h h2 a:hover,.art h3 a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.lead-h .dek{font-style:italic;font-size:1.3rem;color:var(--muted);margin:12px 0 0}
+.lead .meta{color:var(--muted);font-size:1.02rem;margin:8px 0 0}
+.lead-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:start}
+.plate{margin:0;background:var(--card);border:1px solid var(--rule);padding:12px}
+figcaption{font-size:1rem;color:var(--muted);line-height:1.4;margin-top:10px}
+figcaption b{color:var(--ink);font-weight:600}.src{display:block;font-style:italic}
+.inbrief{border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:14px 0 6px}
+.inbrief h3{font-variant:small-caps;letter-spacing:.1em;font-size:1.05rem;margin-bottom:6px}
+.inbrief ol{list-style:none;margin:0;padding:0}
+.inbrief li{border-top:1px solid var(--rule);padding:12px 0}.inbrief li:first-child{border-top:0}
+.inbrief b{display:block;font:400 2.2rem/1 'Libre Caslon Text',serif;color:var(--ox);margin-bottom:4px}
+.inbrief span{font-size:1.08rem}
+.links{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:22px 0 0}
+.btn{display:inline-block;background:var(--ox);color:var(--btnt);text-decoration:none;font-variant:small-caps;letter-spacing:.08em;font-size:1.08rem;padding:9px 18px 11px;border-radius:1px}
+.btn::after{content:" →"}.btn:hover{background:var(--ink)}
+.more{font-style:italic;text-underline-offset:3px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px;border-top:1px solid var(--rule);padding-top:18px}
+.thumbs figure{margin:0}.thumbs img{border:1px solid var(--rule)}
+.thumbs figcaption{margin-top:6px;font-size:1rem;color:var(--ink);font-style:italic}
+/* parts */
+.part{padding:60px 0 30px}
+.part-h{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:end;border-bottom:1px solid var(--ink);padding-bottom:16px;margin-bottom:30px}
+.rn{font:400 5.2rem/.8 'Libre Caslon Text',serif;color:var(--ox)}
+.part-h .over{margin:0 0 2px;color:var(--muted)}
+.part-h h2{font-size:clamp(1.8rem,3.4vw,2.5rem);line-height:1.1}
+.part-h .dek{font-style:italic;color:var(--muted);margin:6px 0 0;font-size:1.2rem}
+.arts{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.art{padding-bottom:30px}
+.arts:not(.one) .art+.art{border-left:1px solid var(--rule);padding-left:48px;margin-left:-24px}
+.art .pic{margin:0 0 16px}.pic img{border:1px solid var(--rule)}
+.arts.one{grid-template-columns:1fr}.art.wide{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}.art.wide .pic{margin:0}
+.kick{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:1rem;margin:0 0 6px}
+.kick span:first-child{color:var(--ox)}.kick .live::before{content:"● ";color:#3f8a55}
+.art h3{font-size:1.75rem;line-height:1.15}
+.art .meta{color:var(--muted);font-size:1rem;margin:6px 0 12px}
+.atxt>p{margin:0 0 12px}
+.find{border-top:1px solid var(--rule);padding-top:12px}
+.find span{font-variant:small-caps;letter-spacing:.08em;color:var(--ox);font-weight:600}
+/* notes */
+.notes{background:var(--paper2);border-top:3px double var(--ink);padding:60px 0 30px}
+.notes>.wrap>header{text-align:center;max-width:42em;margin:0 auto 36px}
+.notes>.wrap>header .over{color:var(--ox);margin:0}
+.notes>.wrap>header h2{font-size:clamp(2rem,4vw,2.8rem)}
+.notes>.wrap>header p:last-child{font-style:italic;color:var(--muted)}
+.note{background:var(--card);border:1px solid var(--rule);padding:34px 40px;margin-bottom:28px}
+.note header{text-align:center;border-bottom:1px solid var(--rule);padding-bottom:14px}
+.note header .over{color:var(--ox);margin:0}.note h3{font-size:1.9rem}.note header .meta{color:var(--muted);margin:4px 0 0;font-size:1rem}
+.abstract{max-width:44em;margin:18px auto;font-style:italic;font-size:1.22rem;text-align:center}
+.abstract span{font-style:normal;font-variant:small-caps;letter-spacing:.08em;color:var(--ox)}
+.nfig{margin:10px auto 22px;max-width:820px}.nfig img{border:1px solid var(--rule);margin:0 auto}
+.cols{columns:2;column-gap:44px;column-rule:1px solid var(--rule)}
+.nsec{break-inside:avoid-column;margin-bottom:16px}
+.nsec h4{margin:0 0 4px;font-variant:small-caps;letter-spacing:.1em;font-size:1.05rem;color:var(--ox);font-weight:600}
+.nsec p,.nsec ul{margin:0}.nsec ul{padding-left:1.1em}.nsec li{margin-bottom:5px}
+.note .links{justify-content:center;border-top:1px solid var(--rule);padding-top:18px}
+/* footer */
+footer{border-top:3px double var(--ink);padding:34px 0 44px;font-size:1.05rem;color:var(--muted)}
+footer .wrap{display:grid;grid-template-columns:1fr 2fr;gap:40px}
+footer h2{font-size:1.2rem;color:var(--ink);font-variant:small-caps;letter-spacing:.1em;margin-bottom:6px}
+footer p{margin:0 0 10px}
+:focus-visible{outline:2px solid var(--ox);outline-offset:3px}
+@media (max-width:980px){.issue .wrap,.lead-grid{grid-template-columns:1fr;gap:32px}.thumbs{grid-template-columns:repeat(2,1fr)}
+ .arts{grid-template-columns:1fr}.arts:not(.one) .art+.art{border-left:0;padding-left:0;margin-left:0;border-top:1px solid var(--rule);padding-top:28px}
+ .art.wide{grid-template-columns:1fr;gap:16px}.cols{columns:1}footer .wrap{grid-template-columns:1fr;gap:10px}}
+@media (max-width:640px){body{font-size:1.1rem}.wrap{padding:0 18px}.util span:last-child{display:none}.title{padding:30px 0 22px}.title .dek{font-size:1.15rem}
+ nav.top{gap:14px;font-size:.95rem}.issue,.lead{padding:38px 0}.rn{font-size:3.6rem}.part-h{gap:16px}.note{padding:24px 18px}.abstract{font-size:1.1rem}
+ .inbrief b{font-size:1.8rem}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <svg class="grat" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g><line x1="0.0" y1="0" x2="0.0" y2="600"/><line x1="50.0" y1="0" x2="50.0" y2="600"/><line x1="100.0" y1="0" x2="100.0" y2="600"/><line x1="150.0" y1="0" x2="150.0" y2="600"/><line x1="200.0" y1="0" x2="200.0" y2="600"/><line x1="250.0" y1="0" x2="250.0" y2="600"/><line x1="300.0" y1="0" x2="300.0" y2="600"/><line x1="350.0" y1="0" x2="350.0" y2="600"/><line x1="400.0" y1="0" x2="400.0" y2="600"/><line x1="450.0" y1="0" x2="450.0" y2="600"/><line x1="500.0" y1="0" x2="500.0" y2="600"/><line x1="550.0" y1="0" x2="550.0" y2="600"/><line x1="600.0" y1="0" x2="600.0" y2="600"/><line x1="650.0" y1="0" x2="650.0" y2="600"/><line x1="700.0" y1="0" x2="700.0" y2="600"/><line x1="750.0" y1="0" x2="750.0" y2="600"/><line x1="800.0" y1="0" x2="800.0" y2="600"/><line x1="850.0" y1="0" x2="850.0" y2="600"/><line x1="900.0" y1="0" x2="900.0" y2="600"/><line x1="950.0" y1="0" x2="950.0" y2="600"/><line x1="1000.0" y1="0" x2="1000.0" y2="600"/><line x1="1050.0" y1="0" x2="1050.0" y2="600"/><line x1="1100.0" y1="0" x2="1100.0" y2="600"/><line x1="1150.0" y1="0" x2="1150.0" y2="600"/><line x1="1200.0" y1="0" x2="1200.0" y2="600"/><line x1="0" y1="600.0" x2="1200" y2="600.0"/><line x1="0" y1="550.0" x2="1200" y2="550.0"/><line x1="0" y1="500.0" x2="1200" y2="500.0"/><line x1="0" y1="450.0" x2="1200" y2="450.0"/><line x1="0" y1="400.0" x2="1200" y2="400.0"/><line x1="0" y1="350.0" x2="1200" y2="350.0"/><line x1="0" y1="300.0" x2="1200" y2="300.0"/><line x1="0" y1="250.0" x2="1200" y2="250.0"/><line x1="0" y1="200.0" x2="1200" y2="200.0"/><line x1="0" y1="150.0" x2="1200" y2="150.0"/><line x1="0" y1="100.0" x2="1200" y2="100.0"/><line x1="0" y1="50.0" x2="1200" y2="50.0"/><line x1="0" y1="0.0" x2="1200" y2="0.0"/></g><line class="eq" x1="0" y1="300.0" x2="1200" y2="300.0"/></svg>
+  <div class="wrap">
+    <div class="util"><span>A collection of interactive dashboards</span><span>Farzad Vaziri</span></div>
+    <div class="title">
+      <p class="over">War, power and the world economy</p>
+      <h1>International Relations <i>&amp;</i><br>International Political Economy</h1>
+      <p class="dek">Seven dashboards on organised violence, peacekeeping, alignment at the United Nations, the arms trade, trade chokepoints, sanctions and the logic of crisis bargaining.</p>
+    </div>
+  </div>
+  <div class="wrap"><div class="rules"></div>
+  <nav class="top" aria-label="Sections"><a href="#contents">Contents</a><a href="#lead">Lead</a><a href="#sec-1">I · Conflict</a><a href="#sec-2">II · Alignment</a><a href="#sec-3">III · Political economy</a><a href="#sec-4">IV · Bargaining</a><a href="#notes">Notes</a></nav></div>
+</header>
+<main id="main">
+<section class="issue" id="contents" aria-label="Introduction and contents"><div class="wrap">
+  <div class="intro">
+    <p>Where does organised violence happen, and does international intervention make civilians safer? Who sides with whom at the United Nations, and who arms whom? Who holds the chokepoints of world trade, and do sanctions stop goods or simply move them?</p>
+    <p>Each dashboard here asks one such question of open data: every recorded lethal event since 1989, thirty years of peacekeeping deployments, eight decades of General Assembly votes, the global arms trade and military budgets, and product-level trade between almost every pair of countries. Each states its data and licence, shows its method, and reports what the evidence can and cannot say. The last is a game: a playable model of why rational states sometimes go to war.</p>
+    <p class="sig">Farzad Vaziri</p>
+  </div>
+  <nav class="contents" aria-labelledby="c-h"><h2 id="c-h">In this collection</h2><ol><li><a href="#lead"><span class="tn">Lead</span><span class="tt">Conflict Atlas</span><span class="dots"></span><span class="tp">No. 1</span></a></li><li class="sec"><a href="#sec-1"><span class="tn">I</span><span class="tt">Conflict and security</span></a></li><li><a href="#d-peacekeeping"><span class="tn"></span><span class="tt sub">Do Peacekeepers Protect Civilians?</span><span class="dots"></span><span class="tp">No. 2</span></a></li><li class="sec"><a href="#sec-2"><span class="tn">II</span><span class="tt">Power and alignment</span></a></li><li><a href="#d-unga"><span class="tn"></span><span class="tt sub">Who Sides With Whom? UN Voting Blocs</span><span class="dots"></span><span class="tp">No. 3</span></a></li><li><a href="#d-arms"><span class="tn"></span><span class="tt sub">Arms and Alliances</span><span class="dots"></span><span class="tp">No. 4</span></a></li><li class="sec"><a href="#sec-3"><span class="tn">III</span><span class="tt">International political economy</span></a></li><li><a href="#d-chokepoints"><span class="tn"></span><span class="tt sub">Weaponised Interdependence</span><span class="dots"></span><span class="tp">No. 5</span></a></li><li><a href="#d-sanctions"><span class="tn"></span><span class="tt sub">Sanctions Evasion Tracker</span><span class="dots"></span><span class="tp">No. 6</span></a></li><li class="sec"><a href="#sec-4"><span class="tn">IV</span><span class="tt">Strategic interaction</span></a></li><li><a href="#d-game"><span class="tn"></span><span class="tt sub">Crisis Bargaining</span><span class="dots"></span><span class="tp">No. 7</span></a></li></ol></nav>
+</div></section>
+
+<section class="lead" id="lead" aria-labelledby="lead-h"><div class="wrap">
+  <header class="lead-h"><p class="over">Lead · No. 1 · <span style="color:#3f8a55">●</span> Live</p><h2 id="lead-h"><a href="https://conflict-atlas.streamlit.app" target="_blank" rel="noopener">Conflict Atlas</a></h2><p class="dek">Where does organised violence happen, how does it spread and return, and can next year's hotspots be forecast? Explore every recorded lethal event since 1989 on an animated map, follow any conflict, and see how a forecasting model scores against what really happened.</p><p class="meta">UCDP GED v26.1 · 417,968 events · 1989–2025</p></header>
+  <div class="lead-grid">
+    <figure class="plate"><a href="https://conflict-atlas.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/ca-main.jpg" width="1400" height="1140" alt="Animated world map of 0.5-degree grid cells with lethal events in 2025, sized by deaths and coloured by type of violence"></a><figcaption><b>The map.</b> Every grid cell with a lethal event in 2025, sized by deaths and coloured by type of violence (state-based, non-state, one-sided). <span class="src">Source: UCDP GED v26.1 (CC BY 4.0).</span></figcaption></figure>
+    <div>
+      <div class="inbrief"><h3>In brief</h3><ol><li><b>4.26m</b><span>people killed in organised violence, 1989–2025 (best estimate; range 3.51m–6.22m), 37% of them civilians</span></li><li><b>44%</b><span>of conflict episodes that end flare up again within five years; 58% within ten</span></li><li><b>0.68</b><span>forecast PR-AUC for next year's violent cells, against 0.38 for ‘violent stays violent’</span></li></ol></div>
+      <p class="links"><a class="btn" href="https://conflict-atlas.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a><a class="more" href="#n-atlas">Notes on data and method</a></p>
+    </div>
+  </div>
+  <div class="thumbs"><figure><a href="https://conflict-atlas.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/ca-trends.jpg" width="800" height="600" loading="lazy" alt="Stacked area of deaths per year by type of violence since 1989, with the low–high range as a band"></a><figcaption>Deaths per year, with UCDP's range</figcaption></figure><figure><a href="https://conflict-atlas.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/ca-explorer.jpg" width="800" height="600" loading="lazy" alt="Conflict explorer for Russia–Ukraine: deaths per year with ranges, event map and deaths by country"></a><figcaption>Any conflict, close up</figcaption></figure><figure><a href="https://conflict-atlas.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/ca-hotspots.jpg" width="800" height="600" loading="lazy" alt="Hot-spot map and emerging-hotspot categories for 2016–2025"></a><figcaption>Where violence moves</figcaption></figure><figure><a href="https://conflict-atlas.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/ca-trap.jpg" width="800" height="600" loading="lazy" alt="Kaplan–Meier curves of time to recurrence by episode length, and Cox hazard ratios"></a><figcaption>The conflict trap</figcaption></figure></div>
+</div></section>
+
+<section class="part" id="sec-1" aria-labelledby="sec-1-h">
+  <div class="wrap">
+    <header class="part-h"><span class="rn" aria-hidden="true">I</span><div><p class="over">Part I</p><h2 id="sec-1-h">Conflict and security</h2><p class="dek">Violence against civilians, and what international intervention does about it.</p></div></header>
+    <div class="arts one">
+      <article class="art wide" id="d-peacekeeping">
+        <figure class="pic"><a href="https://peacekeeping-effect.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/pk-card.jpg" width="1000" height="625" loading="lazy" alt="Map of Africa with UN peacekeeper bases sized by troops over killings of civilians by government forces and non-state groups"></a></figure>
+        <div class="atxt">
+          <p class="kick"><span>No. 2</span><span class="live">Live</span><span>Causal inference</span></p>
+          <h3><a href="https://peacekeeping-effect.streamlit.app" target="_blank" rel="noopener">Do Peacekeepers Protect Civilians?</a></h3>
+          <p class="meta">Geo-PKO v2.3 and UCDP GED v26.1 · 29 missions · 1994–2024, month by month</p>
+          <p>Do UN peacekeepers make places safer for civilians? Map 30 years of deployments against violence on the ground, follow any mission, and see how the answer changes from a naive comparison to a modern causal design.</p>
+          <p class="find"><span>Finding.</span> A naive comparison finds 8% <em>more</em> violence where peacekeepers are, because they are sent to dangerous places. A staggered difference-in-differences gives about −5% (−0.051 log points, 95% CI −0.150 to +0.048), with no sign of diverging pre-trends.</p>
+          <p class="links"><a class="btn" href="https://peacekeeping-effect.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a><a class="more" href="#n-peacekeeping">Notes on data and method</a></p>
+        </div>
+      </article></div>
+  </div>
+</section>
+<section class="part" id="sec-2" aria-labelledby="sec-2-h">
+  <div class="wrap">
+    <header class="part-h"><span class="rn" aria-hidden="true">II</span><div><p class="over">Part II</p><h2 id="sec-2-h">Power and alignment</h2><p class="dek">Who sides with whom: votes at the United Nations, and the arms that bind clients to suppliers.</p></div></header>
+    <div class="arts">
+      <article class="art" id="d-unga">
+        <figure class="pic"><a href="https://un-voting-blocs.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/un-card.jpg" width="1000" height="625" loading="lazy" alt="World map of the March 2022 General Assembly vote on Russia's aggression against Ukraine: yes, abstain, no and absent"></a></figure>
+        <div class="atxt">
+          <p class="kick"><span>No. 3</span><span class="live">Live</span><span>Ideal points · networks</span></p>
+          <h3><a href="https://un-voting-blocs.streamlit.app" target="_blank" rel="noopener">Who Sides With Whom? UN Voting Blocs</a></h3>
+          <p class="meta">UN General Assembly · 200 countries · 1946–2025</p>
+          <p>How does the world line up at the UN? Track every country's voting position from 1946 to 2025, see whether the Global South is drifting between Washington and Beijing, find the voting blocs, and map the votes that split the world, from Ukraine to Israel–Palestine.</p>
+          <p class="find"><span>Finding.</span> On the ideal-point index, <b>138 countries moved towards China and 5 towards the US</b> between 2010 and 2025, but much of that is the US moving away from almost everyone rather than countries choosing Beijing.</p>
+          <p class="links"><a class="btn" href="https://un-voting-blocs.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a><a class="more" href="#n-unga">Notes on data and method</a></p>
+        </div>
+      </article>
+      <article class="art" id="d-arms">
+        <figure class="pic"><a href="https://arms-and-alliances.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/aa-card.jpg" width="1000" height="625" loading="lazy" alt="World map of each country's main arms supplier in 2021–25, shaded by that supplier's share of its imports"></a></figure>
+        <div class="atxt">
+          <p class="kick"><span>No. 4</span><span class="live">Live</span><span>Networks · panel models</span></p>
+          <h3><a href="https://arms-and-alliances.streamlit.app" target="_blank" rel="noopener">Arms and Alliances</a></h3>
+          <p class="meta">SIPRI arms transfers and military expenditure · 1950–2025</p>
+          <p>Who arms whom, and who pays for defence? Watch the global arms network change since 1950, see which countries turned away from Russian weapons, and test whether NATO's big members carry the load.</p>
+          <p class="find"><span>Finding.</span> Russia's share of world arms exports fell from <b>26% in 2011–15 to 6.7% in 2021–25</b>, and 14 of its 20 biggest customers cut back. In 2025, 22 of 31 NATO members spent at least 2% of GDP, against 3 in 2014.</p>
+          <p class="links"><a class="btn" href="https://arms-and-alliances.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a><a class="more" href="#n-arms">Notes on data and method</a></p>
+        </div>
+      </article></div>
+  </div>
+</section>
+<section class="part" id="sec-3" aria-labelledby="sec-3-h">
+  <div class="wrap">
+    <header class="part-h"><span class="rn" aria-hidden="true">III</span><div><p class="over">Part III</p><h2 id="sec-3-h">International political economy</h2><p class="dek">Trade as an instrument of power: chokepoints, friend-shoring, and whether sanctions bite or leak.</p></div></header>
+    <div class="arts">
+      <article class="art" id="d-chokepoints">
+        <figure class="pic"><a href="https://weaponised-interdependence.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/wi-card.jpg" width="1000" height="625" loading="lazy" alt="World map of the 40 largest bilateral semiconductor trade flows in 2024, drawn as great-circle arcs"></a></figure>
+        <div class="atxt">
+          <p class="kick"><span>No. 5</span><span class="live">Live</span><span>Structural gravity</span></p>
+          <h3><a href="https://weaponised-interdependence.streamlit.app" target="_blank" rel="noopener">Weaponised Interdependence</a></h3>
+          <p class="meta">CEPII BACI trade data · seven strategic baskets · 2002–2024</p>
+          <p>Who holds the chokepoints of world trade? Trace who supplies the chips, rare earths, battery minerals, energy and medicines every country depends on, and test whether trade is shifting towards political friends.</p>
+          <p class="find"><span>Finding.</span> By 2024, one extra point of UN-voting distance goes with <b>23% less trade</b> than the same gap implied in 2002 (β = −0.26, 95% CI −0.34 to −0.17); for strategic goods the drift is twice as large (β = −0.54).</p>
+          <p class="links"><a class="btn" href="https://weaponised-interdependence.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a><a class="more" href="#n-chokepoints">Notes on data and method</a></p>
+        </div>
+      </article>
+      <article class="art" id="d-sanctions">
+        <figure class="pic"><a href="https://sanctions-evasion-tracker.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/se-card.jpg" width="1000" height="625" loading="lazy" alt="Map of supply of high-priority goods into Russia, with flows from the coalition, connector countries and China drawn as arcs"></a></figure>
+        <div class="atxt">
+          <p class="kick"><span>No. 6</span><span class="live">Live</span><span>Triple difference</span></p>
+          <h3><a href="https://sanctions-evasion-tracker.streamlit.app" target="_blank" rel="noopener">Sanctions Evasion Tracker</a></h3>
+          <p class="meta">CEPII BACI trade data · Common High Priority Items list · 2017–2024</p>
+          <p>Did sanctions stop Western battlefield goods reaching Russia, or did they take a detour? Follow the chips and components on the high-priority list through Central Asia, the Caucasus, Türkiye, the UAE and China, with a causal estimate of the rerouting.</p>
+          <p class="find"><span>Finding.</span> Coalition exports of listed goods to Russia fell from <b>$5.1bn in 2021 to $47m in 2024</b>. Connector countries rose from $173m to $1.0bn in 2023 but filled only about 17% of the gap; China and Hong Kong's share of Russia's imports reached 80%.</p>
+          <p class="links"><a class="btn" href="https://sanctions-evasion-tracker.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a><a class="more" href="#n-sanctions">Notes on data and method</a></p>
+        </div>
+      </article></div>
+  </div>
+</section>
+<section class="part" id="sec-4" aria-labelledby="sec-4-h">
+  <div class="wrap">
+    <header class="part-h"><span class="rn" aria-hidden="true">IV</span><div><p class="over">Part IV</p><h2 id="sec-4-h">Strategic interaction</h2><p class="dek">A playable model of crisis bargaining: why rational states sometimes fight wars both would rather avoid.</p></div></header>
+    <div class="arts one">
+      <article class="art wide" id="d-game">
+        <figure class="pic"><a href="https://crisis-bargaining-game.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/cbg-card.jpg" width="1000" height="625" loading="lazy" alt="Game screen for crisis 2, ‘Calm seas’: a map of a fictional strait with four states and two disputed islands"></a></figure>
+        <div class="atxt">
+          <p class="kick"><span>No. 7</span><span class="live">Live</span><span>Game theory · simulated</span></p>
+          <h3><a href="https://crisis-bargaining-game.streamlit.app" target="_blank" rel="noopener">Crisis Bargaining</a></h3>
+          <p class="meta">Interactive game · simulated states and events · demo, solo and live play</p>
+          <p>Why do rational states go to war? Play rival states in a series of crises, make demands, bluff, threaten and mobilise with private information, and see how close the class came to the bargaining-theory benchmark, live in class or on your own.</p>
+          <p class="find"><span>Finding.</span> In the demo game, <b>4 of 12 crises ended in war</b> (33%, against a 26% equilibrium benchmark), and every one of those wars had a bargaining range that both sides should have preferred to fighting.</p>
+          <p class="links"><a class="btn" href="https://crisis-bargaining-game.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a><a class="more" href="#n-game">Notes on data and method</a></p>
+        </div>
+      </article></div>
+  </div>
+</section>
+<section class="notes" id="notes" aria-labelledby="notes-h"><div class="wrap">
+  <header><p class="over">Notes</p><h2 id="notes-h">On data and method</h2><p>For each dashboard: the question, the data and its licence, the method, the main results, what you can explore, and the caveats.</p></header>
+  
+  <article class="note" id="n-atlas">
+    <header><p class="over">No. 1</p><h3>Conflict Atlas</h3><p class="meta">UCDP GED v26.1 · 417,968 events · 1989–2025</p></header>
+    <p class="abstract"><span>Question.</span> Where does organised violence happen, how does it move across space and come back after it stops, and how far can next year's hotspots be forecast from what is known today?</p>
+    <figure class="nfig"><img src="assets/previews/ca-fig.jpg" width="1200" height="554" loading="lazy" alt="Line chart of PR-AUC by test year for persistence, logistic regression and LightGBM, beside a reliability curve"><figcaption><b>Figure 1.</b> Forecasting next year: PR-AUC by test year, 2015–2025, and calibration of the pooled forecasts. <span class="src">Source: UCDP GED v26.1; dashboard backtest.</span></figcaption></figure>
+    <div class="cols"><section class="nsec"><h4>Data</h4><p>The UCDP Georeferenced Event Dataset, Global version 26.1 (CC BY 4.0): 417,968 events with at least one death, 1989–2025, with UCDP's best, low and high fatality estimates. Events are placed on the 0.5° PRIO-GRID; Natural Earth country borders (public domain) define the land cells. ACLED is deliberately not used, because its licence restricts redistribution and machine learning.</p></section><section class="nsec"><h4>Method</h4><ul><li>Trends by type of violence and region, with the low–high fatality range as a band.</li><li>Hotspots: Getis-Ord Gi* on grid-cell deaths each year (5% false-discovery rate), emerging-hotspot classes from a Mann–Kendall trend test, and a cross-border spillover measure.</li><li>The conflict trap: country episodes of 25 or more state-based battle deaths, Kaplan–Meier curves of time to recurrence and a Cox model with a proportional-hazards check.</li><li>Next-year forecast for every land cell: persistence against logistic regression and LightGBM, using only information up to the forecast year, scored in a rolling-origin backtest over 2015–2025.</li></ul></section><section class="nsec"><h4>Main results</h4><p>4.26 million deaths from 1989 to 2025 (range 3.51–6.22 million), 37% of them civilians. Deaths in 2025 were 30% higher than in 2024 (245,000 against 188,000), with Ukraine the deadliest country. Of the conflict episodes that ended, 44% recurred within five years and 58% within ten, and longer episodes recur sooner (hazard ratio 1.53 per log-year of duration). The LightGBM forecast reaches a PR-AUC of 0.68 against 0.38 for persistence, and puts 37% of brand-new hotspots in its top 5% of cells, where persistence by construction finds none.</p></section><section class="nsec"><h4>What you can explore</h4><p>Years, type of violence, region, country and fatality estimate; the animated map in grid-cell or event view; any conflict ranked by deaths with its dyads and actors; the hotspot and spillover maps; recurrence curves by episode length and region; and the backtest with a 2026 risk map labelled as a model forecast.</p></section><section class="nsec"><h4>Caveats</h4><ul><li>GED is coded from news and NGO reports, so violence where media access is poor is under-recorded, and recent years are revised.</li><li>Events located only to a country (1.3% of events, 9% of deaths, mostly the 1994 Rwandan genocide) count in totals but not on maps or in the models.</li><li>The risk map shows the modelled chance of any fatal event in a cell, not a prediction of specific events.</li></ul></section></div>
+    <p class="links"><a class="btn" href="https://conflict-atlas.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a><a class="more" href="#top">Back to contents</a></p>
+  </article>
+  <article class="note" id="n-peacekeeping">
+    <header><p class="over">No. 2</p><h3>Do Peacekeepers Protect Civilians?</h3><p class="meta">Geo-PKO v2.3 and UCDP GED v26.1 · 29 missions · 1994–2024, month by month</p></header>
+    <p class="abstract"><span>Question.</span> Do UN peacekeepers protect civilians where they are deployed, and how much does the answer depend on the research design used to estimate it?</p>
+    <figure class="nfig"><img src="assets/previews/pk-fig.jpg" width="1200" height="477" loading="lazy" alt="Dot-and-whisker chart of four estimates: naive, two-way fixed effects, staggered DiD and Sun–Abraham, with 95% intervals"><figcaption><b>Figure 2.</b> The identification ladder: the estimated effect of peacekeepers on civilian deaths as the design gets stricter. <span class="src">Source: Geo-PKO v2.3; UCDP GED v26.1; dashboard estimates.</span></figcaption></figure>
+    <div class="cols"><section class="nsec"><h4>Data</h4><p>Geo-PKO version 2.3, the geocoded location-month file of UN peacekeeping deployments (1994–2024, 52 missions). It states no licence, so it is treated as non-commercial and only derived aggregates are kept. Violence against civilians comes from UCDP GED v26.1 (CC BY 4.0). Both are matched on the 0.5° PRIO-GRID, month by month: 645,093 cell-months in 4,173 cells.</p></section><section class="nsec"><h4>Method</h4><ul><li>An identification ladder: a naive with-or-without comparison; two-way fixed effects with cell and country×month effects and lagged violence; a staggered difference-in-differences (Callaway–Sant'Anna) comparing cells around the month troops arrive with cells not yet or never treated; and a Sun–Abraham event study as a cross-check.</li><li>An event study from 12 months before to 24 months after arrival, with a joint test of the pre-arrival effects.</li><li>Heterogeneity by troop numbers, unit type and perpetrator, and a spillover estimate for neighbouring cells.</li></ul></section><section class="nsec"><h4>Main results</h4><p>The estimate falls as the design gets stricter: naive +0.074 log points (95% CI 0.044 to 0.105), two-way fixed effects +0.005, staggered DiD −0.051 (−0.150 to +0.048) and Sun–Abraham −0.039. Before troops arrive, treated and comparison cells move together (χ²(11) = 13.3, p = 0.27). No contrast by troop numbers, unit type or perpetrator is distinguishable from zero at this cell level. Twenty-nine missions had troops deployed, with a peak of 97,690 troops in one month (January 2016).</p></section><section class="nsec"><h4>What you can explore</h4><p>Mission, years, perpetrator (all, government forces, non-state groups) and outcome (deaths or any violence); the animated map of bases and killings, by year or by month for one mission; each mission's troops against civilian deaths; the ladder of estimates; the event study; and the heterogeneity and spillover checks.</p></section><section class="nsec"><h4>Caveats</h4><ul><li>Peacekeepers are not placed at random; the causal estimates rest on parallel trends, which the pre-trend test supports but cannot prove.</li><li>Geo-PKO dates track deployment maps, not always mandate dates. Estimates are associations under the stated assumptions.</li></ul></section></div>
+    <p class="links"><a class="btn" href="https://peacekeeping-effect.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a><a class="more" href="#top">Back to contents</a></p>
+  </article>
+  <article class="note" id="n-unga">
+    <header><p class="over">No. 3</p><h3>Who Sides With Whom? UN Voting Blocs</h3><p class="meta">UN General Assembly · 200 countries · 1946–2025</p></header>
+    <p class="abstract"><span>Question.</span> How do countries line up at the UN General Assembly, is the Global South hedging between the US and China, and which voting blocs form on the contested votes?</p>
+    <figure class="nfig"><img src="assets/previews/un-fig.jpg" width="1200" height="658" loading="lazy" alt="Scatter with arrows from 2010 to 2024 of each country's agreement with the US against agreement with China, coloured by region"><figcaption><b>Figure 3.</b> Is the Global South hedging? Agreement with the US against agreement with China, 2010 to 2024. <span class="src">Source: Bailey, Strezhnev and Voeten, UNGA ideal points v39 (CC0).</span></figcaption></figure>
+    <div class="cols"><section class="nsec"><h4>Data</h4><p>Bailey, Strezhnev and Voeten's UN General Assembly ideal points and agreement scores (Harvard Dataverse, version 39, July 2026, CC0), 1946–2025. Resolution-level votes from UNGA-DM v2.0 (used non-commercially with citation), which currently run to September 2023. UN M49 regions, Natural Earth countries and hand-coded group memberships (G7, BRICS, NATO, EU, AU, NAM).</p></section><section class="nsec"><h4>Method</h4><ul><li>Distance from each country's ideal point to the US, China or Russia, year by year, and a hedging index that divides by the US–China distance so the powers' own moves don't shift everyone at once.</li><li>Voting blocs: agreement on contested resolutions in four windows since 2000, mapped with multidimensional scaling and split into communities with the Leiden algorithm, with bootstrap stability.</li><li>Maps of the votes that split the world, and who switched between them.</li><li>A measurement check: an independent Bayesian item-response model (NUTS) fitted to the contested votes of 2015–2023, against the published ideal points.</li></ul></section><section class="nsec"><h4>Main results</h4><p>In 2025 the median country sat 3.20 points from the US and 0.29 from China; the US itself reached one of the most isolated positions in the series. On the ideal-point index 138 countries moved towards China and 5 towards the US since 2010. In 2022–2025 the contested votes split 187 countries into three communities, including a Global South core of 125 and a separate Russia–China bloc (stability 0.92). Between the first and fourth Ukraine votes, 17 countries changed their vote, 13 of them into or out of abstention. The item-response check agrees closely with the published scores (Pearson r = 0.995).</p></section><section class="nsec"><h4>What you can explore</h4><p>Years, countries, reference power (US, China or Russia) and group highlights; the animated world map of alignment; trajectories with 90% credible bands; the hedging chart; the bloc map and network for each window; the vote maps; and the measurement check.</p></section><section class="nsec"><h4>Caveats</h4><ul><li>One dimension, and abstentions coded as half a yes; votes are not policy.</li><li>Until the UN Digital Library file is added, resolution-level votes stop in September 2023, so the Gaza votes and the February 2025 Ukraine vote are not yet shown. The page offers no raw vote download (non-commercial terms).</li></ul></section></div>
+    <p class="links"><a class="btn" href="https://un-voting-blocs.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a><a class="more" href="#top">Back to contents</a></p>
+  </article>
+  <article class="note" id="n-arms">
+    <header><p class="over">No. 4</p><h3>Arms and Alliances</h3><p class="meta">SIPRI arms transfers and military expenditure · 1950–2025</p></header>
+    <p class="abstract"><span>Question.</span> Who arms whom, how has the arms network changed since the Cold War, which countries turned away from Russian weapons, and do NATO's larger members carry a larger share of the burden?</p>
+    <figure class="nfig"><img src="assets/previews/aa-fig.jpg" width="1200" height="787" loading="lazy" alt="Slope chart of Russia's share of each former customer's arms imports, 2012–16 to 2021–25, beside average marginal effects from a fractional logit"><figcaption><b>Figure 4.</b> Who left Russia: Russia's share of its 20 largest customers' arms imports, 2012–16 against 2021–25, and what predicts staying. <span class="src">Source: SIPRI Arms Transfers Database; dashboard model.</span></figcaption></figure>
+    <div class="cols"><section class="nsec"><h4>Data</h4><p>SIPRI Arms Transfers Database (data to 2025) and SIPRI Military Expenditure Database (1949–2025), used under SIPRI's non-commercial fair-use terms: the page shows charts and aggregates only, never raw tables. UN General Assembly ideal points (CC0), the UCDP/PRIO Armed Conflict Dataset (CC BY 4.0), Natural Earth, and hand-coded NATO and CSTO membership.</p></section><section class="nsec"><h4>Method</h4><ul><li>Directed, weighted supplier–recipient networks for each five-year window, with Louvain communities and PageRank.</li><li>Rolling five-year market shares; each country's top supplier and its share.</li><li>Who left Russia: the change in Russia's share for its 20 largest 2012–16 customers, and a fractional logit of who moved away (n = 31, bootstrap intervals).</li><li>Military spending by region and NATO members against the 2% and 3.5% lines, and an Olson–Zeckhauser test of burden sharing (spending share on log GDP with year fixed effects, by period).</li></ul></section><section class="nsec"><h4>Main results</h4><p>Cold War arms trade formed two tight blocs (modularity 0.47 in 1971–75); today it is a US-centred market (0.32 in 2021–25) in which Russia no longer anchors a community. The top three suppliers hold 58% of exports, and the US share has risen to 42%. In 2021–25, 38% of importers got at least 80% of their major arms from one supplier. Prior dependence on Russia is the only clear predictor of staying. World military spending reached $2.77 trillion in 2025, 41% more than in 2015. The large-member effect on spending has shrunk since 2014 and is not distinguishable from zero.</p></section><section class="nsec"><h4>What you can explore</h4><p>Five-year window, supplier, recipient, region and alliance; the network with a play slider; the supplier race since 1950; the dependence map; the slope chart and model of who left Russia; military spending and NATO members' share of GDP by year; and the burden-sharing test.</p></section><section class="nsec"><h4>Caveats</h4><ul><li>SIPRI's trend-indicator value measures the volume of major conventional arms, not money.</li><li>SIPRI's definition of military spending differs from NATO's, so a few countries sit either side of 2%.</li><li>The model of who left Russia is descriptive, with few cases.</li></ul></section></div>
+    <p class="links"><a class="btn" href="https://arms-and-alliances.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a><a class="more" href="#top">Back to contents</a></p>
+  </article>
+  <article class="note" id="n-chokepoints">
+    <header><p class="over">No. 5</p><h3>Weaponised Interdependence</h3><p class="meta">CEPII BACI trade data · seven strategic baskets · 2002–2024</p></header>
+    <p class="abstract"><span>Question.</span> Who supplies the goods that matter in a crisis, which countries depend on a single politically distant supplier, and has world trade been realigning along geopolitical lines?</p>
+    <figure class="nfig"><img src="assets/previews/wi-fig.jpg" width="1200" height="487" loading="lazy" alt="Line chart of year-specific gravity coefficients on UN-voting distance since 2002, all goods against strategic goods, with 95% bands and events marked"><figcaption><b>Figure 5.</b> Is trade following geopolitics? The coefficient on political distance by year, all goods and strategic goods (2002 = 0). <span class="src">Source: CEPII BACI and Gravity; UNGA ideal points; dashboard PPML estimates.</span></figcaption></figure>
+    <div class="cols"><section class="nsec"><h4>Data</h4><p>CEPII BACI product-level trade (HS 2017 for 2017–2024 and HS 2002 for bilateral totals since 2002) and the CEPII Gravity database, all under the Etalab Open Licence 2.0; UN General Assembly ideal points (CC0) for political distance; Natural Earth country shapes (public domain).</p></section><section class="nsec"><h4>Method</h4><ul><li>Seven strategic baskets: semiconductors, rare earths and magnets, the battery chain, solar PV, critical medicines, energy, and fertilisers.</li><li>Concentration (Herfindahl–Hirschman index and top-three share) and a dependence screen that flags an importer relying on one supplier outside its political grouping.</li><li>A friend-shoring test: structural gravity estimated by PPML on 175 countries, 2002–2024, with exporter-year, importer-year and pair fixed effects and year-specific coefficients on lagged UN-voting distance.</li><li>A descriptive look at ‘connector’ economies and US imports from China.</li></ul></section><section class="nsec"><h4>Main results</h4><p>In 2024 Taiwan supplied 23% of world semiconductor exports, ahead of China (19%) and South Korea (14%). The battery chain is the most concentrated basket (HHI 0.32, China alone 55%), up from 0.13 in 2017. The EU-27 is flagged in three of seven baskets. The gravity coefficient on political distance falls gradually, steepening after 2018 and again after 2022. China's share of US goods imports fell from 21.7% in 2017 to 14.5% in 2024, with Vietnam gaining most.</p></section><section class="nsec"><h4>What you can explore</h4><p>Basket, year, importer (the EU-27 as one bloc or any country) and the alignment grouping and thresholds used for flags; the flow map or exporters' world shares; concentration small multiples; the dependence screen and ‘who depends on China / on the US’ map; the friend-shoring path with or without China or the US; and the connector economies.</p></section><section class="nsec"><h4>Caveats</h4><ul><li>Trade data record where goods were shipped from, not where value was added.</li><li>HS product codes are broader than the strategic goods they stand for.</li><li>The connector analysis is consistent with some rerouting but cannot prove it.</li></ul></section></div>
+    <p class="links"><a class="btn" href="https://weaponised-interdependence.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a><a class="more" href="#top">Back to contents</a></p>
+  </article>
+  <article class="note" id="n-sanctions">
+    <header><p class="over">No. 6</p><h3>Sanctions Evasion Tracker</h3><p class="meta">CEPII BACI trade data · Common High Priority Items list · 2017–2024</p></header>
+    <p class="abstract"><span>Question.</span> After 2022, did the sanctioning coalition's exports of the goods found in Russian weapons stop reaching Russia, or did they detour through third countries?</p>
+    <figure class="nfig"><img src="assets/previews/se-fig.jpg" width="1200" height="565" loading="lazy" alt="Event-study chart of yearly effects relative to 2021 with 95% intervals, with the post-February 2022 period shaded"><figcaption><b>Figure 6.</b> Causal estimate: the triple-difference event study, effect relative to 2021. <span class="src">Source: CEPII BACI; dashboard PPML estimates.</span></figcaption></figure>
+    <div class="cols"><section class="nsec"><h4>Data</h4><p>CEPII BACI product-level trade, HS 2017, 2017–2024 (Etalab Open Licence 2.0), and the Common High Priority Items list agreed by the EU, US, UK and Japan (February 2024 version). Eight connector countries (Armenia, Georgia, Kazakhstan, Kyrgyzstan, Tajikistan, Uzbekistan, Türkiye, the UAE) plus China and Hong Kong.</p></section><section class="nsec"><h4>Method</h4><ul><li>Flow accounting: Russia's imports of high-priority goods by supplier group, and routing in 2021 against 2023.</li><li>A triple-difference event study estimated by PPML with high-dimensional fixed effects, comparing listed goods with related unlisted goods in the same headings.</li><li>A product-level chain match linking rises in coalition-to-connector exports to rises in connector-to-Russia exports, code by code.</li></ul></section><section class="nsec"><h4>Main results</h4><p>Russia's recorded imports of listed goods fell from $13.0bn in 2021 to $8.0bn in 2023. Coalition exports of listed goods to connectors rose after 2022, but related unlisted goods rose as much: the list-specific effect is −4% (95% CI −20% to +15%), so there is no evidence that the detour targeted the high-priority list. Product chains line up strongly (weighted r = +0.94 across 233 product–connector pairs), with the largest through the UAE, Türkiye and Kazakhstan.</p></section><section class="nsec"><h4>What you can explore</h4><p>List tier, connector country, supplier groups and years; Russia's imports over time and the 2021-to-2023 routes; each connector's index lines; the event study; the product chains; and a map of supply into Russia.</p></section><section class="nsec"><h4>Caveats</h4><ul><li>Trade records mirror data, not shipments of specific items, and annual data blur timing.</li><li>The UAE's 2024 figure is missing in the source.</li><li>HS codes are broader than the listed items.</li></ul></section></div>
+    <p class="links"><a class="btn" href="https://sanctions-evasion-tracker.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a><a class="more" href="#top">Back to contents</a></p>
+  </article>
+  <article class="note" id="n-game">
+    <header><p class="over">No. 7</p><h3>Crisis Bargaining</h3><p class="meta">Interactive game · simulated states and events · demo, solo and live play</p></header>
+    <p class="abstract"><span>Question.</span> If war is costly for both sides, why do rational states ever fight? The game lets players find out by bargaining over a disputed island chain.</p>
+    <figure class="nfig"><img src="assets/previews/cbg-fig.jpg" width="1200" height="617" loading="lazy" alt="Debrief: crises ended in war, war rate against the equilibrium benchmark, and a chart of bargaining ranges against demands for each war"><figcaption><b>Figure 7.</b> The debrief: every war in the demo had a bargaining range both sides should have preferred (shaded); diamonds mark the demand actually made. <span class="src">Source: Simulated game (demo, set scenario).</span></figcaption></figure>
+    <div class="cols"><section class="nsec"><h4>Data</h4><p>None: everything is simulated. The states, the sea region and the events are invented.</p></section><section class="nsec"><h4>Method</h4><ul><li>The bargaining model of war: each crisis a Challenger makes a demand and a Defender accepts or rejects, knowing only its own military strength.</li><li>Three mechanisms: private information with incentives to bluff; costly signals and audience costs (mobilising, public threats); and the commitment problem under shifting power (a ‘rising power’ event).</li><li>An equilibrium benchmark computed per event type: costly signals switched off, the Defender's acceptance rule and the Challenger's best demand solved by fictitious play over all strength pairs.</li></ul></section><section class="nsec"><h4>Main results</h4><p>In the demo, four fictional teams play six crises: a weak Challenger's bluff is called and leads to war, a mediated crisis ends peacefully, and the rising-power crisis produces a preventive war. Benchmark war probabilities range from 0% (intelligence leak) to 48% (rising power).</p></section><section class="nsec"><h4>What you can explore</h4><p>Watch the demo step by step, play solo against three computer states (a set scenario or random shocks by game number), or run a live game with teams joining from their phones. The debrief covers wars that needn't have happened, bluffing and signals, audience costs, the commitment problem, play against equilibrium and final standings.</p></section><section class="nsec"><h4>Caveats</h4><ul><li>A stylised model: strengths, costs and events are simplified so the mechanisms are visible.</li><li>The benchmark switches off costly signals, so it shows what private information alone produces.</li></ul></section></div>
+    <p class="links"><a class="btn" href="https://crisis-bargaining-game.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a><a class="more" href="#top">Back to contents</a></p>
+  </article>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div><h2>Colophon</h2><p>Farzad Vaziri. 7 interactive dashboards.</p></div>
+  <div>
+    <p><b>Data.</b> UCDP Georeferenced Event Dataset v26.1 and UCDP/PRIO Armed Conflict Dataset (CC BY 4.0); Geo-PKO v2.3; UN General Assembly ideal points by Bailey, Strezhnev and Voeten (CC0) and UNGA-DM votes; SIPRI Arms Transfers and Military Expenditure databases (non-commercial fair use, charts only); CEPII BACI and Gravity (Etalab Open Licence 2.0); the Common High Priority Items list; Natural Earth (public domain). The crisis game is simulated. Sources and licences are given in each note and in each dashboard.</p>
+    <p><b>Please note.</b> The dashboards run on a free hosting plan and can take up to 30 seconds to wake. They are independent portfolio work, not official statistics, and are not affiliated with any of the data providers.</p>
+  </div>
+</div></footer>
+</body>
+</html>
